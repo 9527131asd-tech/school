@@ -1,0 +1,6 @@
+<view class="wrap" wx:if="{{info}}"><view class="card"><view class="title">{{info.event.title}}</view><view class="meta">{{info.event.tags}} · {{info.event.listed?'已发布':'已下架'}}</view><view class="line">{{info.event.details}}</view>
+<view class="line">地点　{{info.event.venue}}</view><view>开始　{{starts}}</view><view>报名截止　{{closes}}</view><view>剩余名额　{{info.remaining}}</view></view>
+<view class="card"><view class="heading">现场签到</view><view class="meta">{{opens}} 至 {{ends}}</view><view class="meta">场地中心 {{info.event.radius}} 米以内可签到</view>
+<button wx:if="{{!info.registered && info.event.listed}}" class="primary" data-op="register" bindtap="change">报名活动</button>
+<block wx:if="{{info.registered}}"><button wx:if="{{!info.checked && info.event.listed}}" class="primary" bindtap="check">授权定位并签到</button><view wx:if="{{info.checked}}">已完成签到</view><button wx:if="{{!info.checked}}" data-op="cancel" bindtap="change">取消报名</button></block></view>
+<view wx:if="{{info.owned}}" class="card"><view class="heading">报名与到场名单</view><view wx:for="{{roster}}" wx:key="username" class="line">{{item.username}}　{{item.status}}</view><view wx:if="{{!roster.length}}" class="meta">暂无报名</view><button wx:if="{{info.event.listed}}" data-op="withdraw" bindtap="change">下架活动</button></view></view>

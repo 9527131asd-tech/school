@@ -1,0 +1,10 @@
+<view class="wrap"><view class="title">发布校园活动</view><view class="card"><label>活动名称</label><input value="{{form.title}}" data-key="title" bindinput="input"/>
+<label>活动说明</label><input value="{{form.details}}" data-key="details" bindinput="input"/>
+<label>活动标签（用逗号分隔）</label><input value="{{form.tags}}" data-key="tags" bindinput="input"/>
+<label>报名上限（人）</label><input value="{{form.capacity}}" data-key="capacity" bindinput="input"/>
+<label>签到半径（米）</label><input value="{{form.radius}}" data-key="radius" bindinput="input"/>
+<label>报名截止</label><input value="{{form.closes}}" data-key="closes" bindinput="input"/>
+<label>活动开始</label><input value="{{form.starts}}" data-key="starts" bindinput="input"/>
+<label>签到开始</label><input value="{{form.opens}}" data-key="opens" bindinput="input"/>
+<label>签到结束</label><input value="{{form.ends}}" data-key="ends" bindinput="input"/>
+<button bindtap="location">在地图上选择场地中心</button><view class="meta">{{form.venue}}</view><button class="primary" bindtap="submit">发布活动</button></view></view>

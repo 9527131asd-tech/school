@@ -1,0 +1,4 @@
+.env
+target/
+project.private.config.json
+__pycache__/

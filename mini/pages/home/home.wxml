@@ -1,0 +1,13 @@
+<view class="wrap">
+<view wx:if="{{!user}}" class="card"><view class="title">{{signup?'创建校园活动账号':'校园活动登录'}}</view>
+<input placeholder="账号（3–40位字母、数字或下划线）" bindinput="input" data-key="username" value="{{username}}"/>
+<input password placeholder="密码（8–64位可打印英文字符）" bindinput="input" data-key="password" value="{{password}}"/>
+<input wx:if="{{signup}}" password placeholder="组织者邀请码（学生留空）" bindinput="input" data-key="invite"/>
+<button class="primary" bindtap="auth">{{signup?'注册并进入':'登录'}}</button><button bindtap="toggle">{{signup?'已有账号，去登录':'注册新账号'}}</button></view>
+<block wx:else><view class="heading">{{user.username}} · {{user.organizer?'组织者':'学生'}}</view>
+<view class="card"><label>我的兴趣标签</label><input value="{{tags}}" bindinput="input" data-key="tags" placeholder="例如：讲座，志愿服务"/><button bindtap="save">保存兴趣</button></view>
+<button wx:if="{{user.organizer}}" bindtap="create" class="primary">发布活动</button>
+<view class="tabs"><button class="{{mode==='recommended'?'active':''}}" data-mode="recommended" bindtap="tab">推荐活动</button><button class="{{mode==='mine'?'active':''}}" data-mode="mine" bindtap="tab">我的报名</button><button wx:if="{{user.organizer}}" class="{{mode==='managed'?'active':''}}" data-mode="managed" bindtap="tab">我发布的</button></view>
+<view wx:for="{{rows}}" wx:key="id" class="card" bindtap="open" data-id="{{item.id}}"><view class="heading">{{item.title}}</view><view class="meta">{{item.when}} · {{item.venue}}</view><view class="meta">{{item.tags}} · 剩余 {{item.remaining}} 名</view><view wx:if="{{mode==='recommended'}}" class="meta">匹配 {{item.matches}} 个兴趣标签</view></view>
+<view wx:if="{{!rows.length}}" class="card meta">当前列表暂无活动。</view><button bindtap="logout">退出账号</button></block>
+</view>

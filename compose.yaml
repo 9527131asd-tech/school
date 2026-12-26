@@ -1,0 +1,28 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: campus
+      MYSQL_USER: campus
+      MYSQL_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${ROOT_PASSWORD:?set ROOT_PASSWORD}
+    volumes:
+      - campus-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 4s
+      timeout: 3s
+      retries: 30
+  api:
+    build: .
+    environment:
+      DB_URL: jdbc:mysql://db:3306/campus?allowPublicKeyRetrieval=true&connectionTimeZone=UTC
+      DB_PASSWORD: ${DB_PASSWORD}
+      ORGANIZER_INVITE: ${ORGANIZER_INVITE:?set ORGANIZER_INVITE}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+volumes:
+  campus-data:

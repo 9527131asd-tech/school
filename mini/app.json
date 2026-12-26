@@ -1,0 +1,1 @@
+{"pages":["pages/home/home","pages/event/event","pages/manage/manage"],"window":{"navigationBarTitleText":"校园活动","navigationBarBackgroundColor":"#164e42","navigationBarTextStyle":"white","backgroundColor":"#f4f6f3"},"permission":{"scope.userLocation":{"desc":"活动签到时核验距离，或发布时选取活动场地"}},"requiredPrivateInfos":["getLocation","chooseLocation"]}
